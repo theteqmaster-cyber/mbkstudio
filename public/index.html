@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBK Studio — AI Storytelling Production Suite</title>
+  <meta name="description" content="MBK Studio is a free AI-powered video production suite for storytelling content creators. Script, voice, images, subtitles — all in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🎬</div>
+        <div class="logo-text">
+          <span class="logo-name">MBK</span>
+          <span class="logo-sub">Studio</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="studio" id="nav-studio">
+          <span class="nav-icon">✨</span>
+          <span class="nav-label">New Video</span>
+        </a>
+        <a href="#" class="nav-item" data-view="projects" id="nav-projects">
+          <span class="nav-icon">📂</span>
+          <span class="nav-label">My Projects</span>
+        </a>
+        <a href="#" class="nav-item" data-view="settings" id="nav-settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stack-badge">
+          <span class="badge-dot"></span>
+          <span>Free Stack Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+      <!-- ── VIEW: Studio (New Video) ── -->
+      <div class="view" id="view-studio">
+
+        <!-- Header -->
+        <header class="content-header">
+          <div>
+            <h1 class="page-title">Create a Video</h1>
+            <p class="page-subtitle">From idea to upload-ready in minutes</p>
+          </div>
+          <div class="header-actions">
+            <div class="pipeline-indicator" id="pipeline-indicator">
+              <span class="pi-dot step-1 active" title="Idea"></span>
+              <span class="pi-line"></span>
+              <span class="pi-dot step-2" title="Hook"></span>
+              <span class="pi-line"></span>
+              <span class="pi-dot step-3" title="Script"></span>
+              <span class="pi-line"></span>
+              <span class="pi-dot step-4" title="Produce"></span>
+              <span class="pi-line"></span>
+              <span class="pi-dot step-5" title="Export"></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Step 1: Idea & Genre -->
+        <section class="studio-step active" id="step-idea" data-step="1">
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">01</div>
+              <div>
+                <h2 class="step-title">The Idea</h2>
+                <p class="step-desc">What story does Mboks want to tell?</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Story Idea</label>
+              <textarea
+                id="story-idea"
+                class="form-textarea"
+                placeholder="e.g. The true story of a man who discovered he had been living next to a serial killer for 20 years without knowing..."
+                rows="4"
+              ></textarea>
+              <div class="char-counter"><span id="idea-char-count">0</span> / 500</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Genre</label>
+              <div class="genre-grid" id="genre-grid">
+                <!-- Populated by JS -->
+                <div class="genre-loading">Loading genres...</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Target Duration</label>
+              <div class="duration-selector">
+                <button class="dur-btn" data-mins="4">4 min</button>
+                <button class="dur-btn active" data-mins="6">6 min</button>
+                <button class="dur-btn" data-mins="8">8 min</button>
+                <button class="dur-btn" data-mins="10">10 min</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-xl" id="btn-generate-hooks" disabled>
+              <span class="btn-icon">⚡</span>
+              Generate Hooks
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 2: Hook Selection -->
+        <section class="studio-step" id="step-hooks" data-step="2">
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">02</div>
+              <div>
+                <h2 class="step-title">The Hook</h2>
+                <p class="step-desc">Pick the opening that grabs viewers hardest</p>
+              </div>
+            </div>
+
+            <div class="hooks-container" id="hooks-container">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="step-actions">
+              <button class="btn btn-ghost" id="btn-regen-hooks">↻ Regenerate Hooks</button>
+              <button class="btn btn-primary" id="btn-use-hook" disabled>
+                Use This Hook → Generate Script
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Script Review -->
+        <section class="studio-step" id="step-script" data-step="3">
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">03</div>
+              <div>
+                <h2 class="step-title">The Script</h2>
+                <p class="step-desc">Review your story — edit any scene before producing</p>
+              </div>
+            </div>
+
+            <div class="script-meta" id="script-meta">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="script-scenes" id="script-scenes">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="voice-selector">
+              <label class="form-label">Narrator Voice</label>
+              <div class="voice-grid" id="voice-grid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="step-actions">
+              <button class="btn btn-ghost" id="btn-regen-script">↻ Regenerate Script</button>
+              <button class="btn btn-primary btn-xl" id="btn-start-production">
+                <span class="btn-icon">🚀</span>
+                Start Production
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 4: Production Progress -->
+        <section class="studio-step" id="step-production" data-step="4">
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">04</div>
+              <div>
+                <h2 class="step-title">Production</h2>
+                <p class="step-desc">MBK Studio is building your video</p>
+              </div>
+            </div>
+
+            <div class="production-status">
+              <div class="production-title" id="production-title">Initialising...</div>
+              <div class="production-stages" id="production-stages">
+                <!-- Populated by JS -->
+              </div>
+              <div class="production-log" id="production-log">
+                <p class="log-line">Starting production pipeline...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 5: Export & Done -->
+        <section class="studio-step" id="step-export" data-step="5">
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">05</div>
+              <div>
+                <h2 class="step-title">Ready to Upload!</h2>
+                <p class="step-desc">Your video is done. Here's everything you need.</p>
+              </div>
+            </div>
+
+            <div class="export-panel" id="export-panel">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ── VIEW: Projects ── -->
+      <div class="view hidden" id="view-projects">
+        <header class="content-header">
+          <div>
+            <h1 class="page-title">My Projects</h1>
+            <p class="page-subtitle">All your videos, all in one place</p>
+          </div>
+          <button class="btn btn-primary" id="btn-new-project">+ New Video</button>
+        </header>
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ── VIEW: Settings ── -->
+      <div class="view hidden" id="view-settings">
+        <header class="content-header">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Configure your free stack</p>
+          </div>
+        </header>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3 class="settings-card-title">🔑 API Keys</h3>
+            <p class="settings-card-desc">Enter your Groq API key (free at console.groq.com)</p>
+            <div class="form-group">
+              <label class="form-label">Groq API Key</label>
+              <input type="password" id="setting-groq-key" class="form-input" placeholder="gsk_..." />
+            </div>
+            <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+          </div>
+
+          <div class="settings-card">
+            <h3 class="settings-card-title">🎬 Free Stack Status</h3>
+            <div class="stack-status-list">
+              <div class="stack-item">
+                <span class="stack-icon">✅</span>
+                <div>
+                  <strong>Script Generation</strong>
+                  <span>Groq LLaMA 3.3 — Free Tier</span>
+                </div>
+              </div>
+              <div class="stack-item">
+                <span class="stack-icon">✅</span>
+                <div>
+                  <strong>Narration Voice</strong>
+                  <span>Edge TTS — Completely Free</span>
+                </div>
+              </div>
+              <div class="stack-item">
+                <span class="stack-icon">✅</span>
+                <div>
+                  <strong>Image Generation</strong>
+                  <span>Pollinations.ai — No Limits</span>
+                </div>
+              </div>
+              <div class="stack-item">
+                <span class="stack-icon">✅</span>
+                <div>
+                  <strong>Video Production</strong>
+                  <span>FFmpeg — Open Source</span>
+                </div>
+              </div>
+              <div class="stack-item">
+                <span class="stack-icon">✅</span>
+                <div>
+                  <strong>Subtitles</strong>
+                  <span>Groq Whisper — Free Tier</span>
+                </div>
+              </div>
+            </div>
+            <div class="total-cost">
+              <span>Monthly Cost</span>
+              <strong>R0.00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p class="loading-text" id="loading-text">Thinking...</p>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

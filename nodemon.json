@@ -1,0 +1,6 @@
+{
+  "watch": ["src", "server.js", "public"],
+  "ignore": ["workspace/**", "node_modules/**", "*.log"],
+  "ext": "js,json,css,html",
+  "delay": 500
+}
